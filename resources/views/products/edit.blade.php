@@ -21,7 +21,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('products.update', $product->id) }}" method="POST">
+                    <form action="{{ route('admin.products.update', $product->id) }}" method="POST">
                         @csrf
                         @method('PUT') <div>
                             <x-input-label for="name" :value="__('Name')" />

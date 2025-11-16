@@ -27,13 +27,14 @@ class Product extends Model
         'price',
         'stock',
         'category_id', // <-- Add this
+        'image',
     ];
 
     protected $casts = [
         'name' => 'array',
         'description' => 'string',
         'price' => 'decimal:2',
-        'stock' => 'array',
+        'stock' => 'integer',
     ];
 
     

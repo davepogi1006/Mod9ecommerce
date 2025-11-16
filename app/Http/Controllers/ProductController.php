@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
 
 
 class ProductController extends Controller
@@ -50,20 +51,31 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-         // 1. Validate the incoming data
+         
+    // 1. Validate
     $request->validate([
         'name' => 'required|string|max:255',
-        'description' => 'nullable|string',
+        'category_id' => 'nullable|exists:categories,id',
         'price' => 'required|numeric|min:0',
         'stock' => 'required|integer|min:0',
-        'category_id' => 'nullable|exists:categories,id',
+        'description' => 'nullable|string',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048', // 2MB max
     ]);
 
-    // 2. Create the new product using the $fillable fields
-    Product::create($request->all());
+    $data = $request->except('image'); // Get all data *except* the image
 
-    // 3. Redirect back to the product list with a success message
-    return redirect()->route('products.index')
+    // 2. Handle File Upload
+    if ($request->hasFile('image')) {
+        // Store in 'public/products' folder
+        $path = $request->file('image')->store('products', 'public');
+        $data['image'] = $path; // Add the path to our data array
+    }
+
+    // 3. Create Product
+    Product::create($data);
+
+    // 4. Redirect
+    return redirect()->route('admin.products.index')
                      ->with('success', 'Product created successfully.');
 
     }
@@ -94,34 +106,52 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-          // 1. Validate the data
+          // 1. Validate
     $request->validate([
         'name' => 'required|string|max:255',
-        'description' => 'nullable|string',
+        'category_id' => 'nullable|exists:categories,id',
         'price' => 'required|numeric|min:0',
         'stock' => 'required|integer|min:0',
+        'description' => 'nullable|string',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
     ]);
 
-    // 2. Update the product
-    $product->update($request->all());
+    $data = $request->except('image');
 
-    // 3. Redirect back with a success message
-    return redirect()->route('products.index')
-                     ->with('success', 'Product updated successfully.');
+    // 2. Handle File Upload
+    if ($request->hasFile('image')) {
+        // Delete old image if it exists
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
+        }
 
+        // Store new image
+        $path = $request->file('image')->store('products', 'public');
+        $data['image'] = $path;
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Product $product)
-    {
-         // Delete the product from the database
+    // 3. Update Product
+    $product->update($data);
+
+    // 4. Redirect
+    return redirect()->route('admin.products.index')
+                     ->with('success', 'Product updated successfully.');
+}
+
+public function destroy(Product $product)
+{
+    // Delete the image from storage
+    if ($product->image) {
+        Storage::disk('public')->delete($product->image);
+    }
+
+    // Delete the product from the database
     $product->delete();
 
-    // Redirect back with a success message
-    return redirect()->route('products.index')
+    return redirect()->route('admin.products.index')
                      ->with('success', 'Product deleted successfully.');
+}
 
-    }
+
+
 }

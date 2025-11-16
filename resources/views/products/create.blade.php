@@ -20,7 +20,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('products.store') }}" method="POST">
+                    <form action="{{ route('admin.products.store') }}" method="POST">
                         @csrf
                         
                         <div>
@@ -57,7 +57,7 @@
                         </div>
 
                         <div class="flex items-center justify-end mt-4">
-                            <a href="{{ route('products.index') }}" class="text-gray-600 hover:text-gray-900 mr-4">
+                            <a href="{{ route('admin.products.index') }}" class="text-gray-600 hover:text-gray-900 mr-4">
                                 {{ __('Cancel') }}
                             </a>
                             <x-primary-button>

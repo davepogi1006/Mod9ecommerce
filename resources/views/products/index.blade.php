@@ -12,7 +12,7 @@
                 <div class="p-6 text-gray-900">
 
                     <div class="flex justify-end mb-4">
-                        <a href="{{ route('products.create') }}">
+                        <a href="{{ route('admin.products.create') }}">
                             <x-primary-button>
                                 {{ __('Add New Product') }}
                             </x-primary-button>
@@ -46,9 +46,9 @@
                                         <td class="py-2 px-4 border-b">${{ number_format($product->price, 2) }}</td>
                                         <td class="py-2 px-4 border-b">{{ $product->stock }}</td>
                                         <td class="py-2 px-4 border-b">
-                                            <a href="{{ route('products.edit', $product->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</a>
+                                            <a href="{{ route('admin.products.edit', $product->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</a>
                                             
-                                            <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                            <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this product?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>

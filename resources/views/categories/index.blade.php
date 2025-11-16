@@ -29,7 +29,7 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('categories.store') }}" method="POST">
+                        <form action="{{ route('admin.categories.store') }}" method="POST">
                             @csrf
                             <div>
                                 <x-input-label for="name" :value="__('Category Name')" />
@@ -62,7 +62,7 @@
                                         <td class="py-2 px-4 border-b">{{ $category->name }}</td>
                                         <td class="py-2 px-4 border-b">{{ $category->products_count }}</td>
                                         <td class="py-2 px-4 border-b">
-                                            <form action="{{ route('categories.destroy', $category->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure? This will not delete products.');">
+                                            <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure? This will not delete products.');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
