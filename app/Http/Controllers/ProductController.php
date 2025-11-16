@@ -25,6 +25,15 @@ class ProductController extends Controller
 
     }
 
+
+    public function shop()
+    {
+    // We eager load 'category' to show it on the shop page
+    $products = Product::with('category')->latest()->paginate(12);
+
+    return view('shop.index', compact('products'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */
